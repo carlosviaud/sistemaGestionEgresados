@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de sesión - Universidad CENFOTEC</title>
+  <meta name="description" content="Formulario de inicio de sesión para el sistema de egresados de la Universidad CENFOTEC.">
+  <link rel="stylesheet" href="css/estilosss_generales.css">
+</head>
+<body class="login-body">
+
+  <!-- contenedor principal -->
+  <div class="login-container">
+    <div class="login-box">
+      <img src="assets_elementos_multimedia/imagenesss/cenfologo.png" alt="Logo Universidad CENFOTEC" class="logo-login">
+      <h2>Bienvenido a la Universidad CENFOTEC</h2>
+      <p>Ingresar datos para acceder a cuenta</p>
+      <a href="paginicio_cv.html" class="btn-volver">← Volver al inicio</a>
+
+      <form action="#" method="post" aria-label="Formulario de inicio de sesión">
+        <div class="campo">
+          <label for="usuario">Usuario o correo</label>
+          <input type="text" id="usuario" name="usuario" required placeholder="ejemplo: cviaudu@ucenfotec.ac.cr">
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <div class="password-container">
+            <input type="password" id="password" name="password" required placeholder="****">
+            <!-- Botón textual para mostrar / ocultar la contraseña en el futuro -->
+            <button type="button" class="toggle-password">Mostrar</button>
+          </div>
+        </div>
+
+        <a href="#" class="forgot">¿Ha olvidado su contraseña?</a>
+        <button type="submit" class="boton-enviar">Iniciar sesión</button>
+      </form>
+
+      <div class="divider">Iniciar sesión con su cuenta</div>
+      <button class="google-btn">G</button>
+    </div>
+  </div>
+
+</body>
+</html>

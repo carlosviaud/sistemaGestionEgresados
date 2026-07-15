@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de carreras</title>
+  <meta name="description" content="Gestión de carreras académicas en el sistema de la Universidad CENFOTEC.">
+  <link rel="stylesheet" href="css/estilosss_generales.css">
+</head>
+<body>
+
+  <!-- encabezado de la institución -->
+  <header>
+    <div class="encabezado">
+      <img src="assets_elementos_multimedia/imagenesss/cenfologo.png" alt="Logo Universidad CENFOTEC" class="logo">
+      <h1>Gestión de carreras</h1>
+      <p>Administración de la oferta académica de la universidad.</p>
+      <a href="paginicio_cv.html" class="btn-volver">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <!-- contenido prin -->
+  <main class="contenedor-formulario animacion-entrada">
+
+    <!-- filtros -->
+    <section class="filtros">
+      <h2>Buscar carreras</h2>
+      <form action="#" method="get" class="form-filtros">
+        <input type="text" name="nombre" placeholder="Nombre de la carrera">
+        <select name="nivel">
+          <option value="">Nivel académico</option>
+          <option value="bachillerato">Bachillerato</option>
+          <option value="maestria">Maestría</option>
+          <option value="tecnico">Técnico</option>
+        </select>
+        <button type="submit" class="boton-enviar">Filtrar</button>
+      </form>
+    </section>
+
+    <!-- listado d carreras -->
+    <section class="listado">
+      <h2>Listado de carreras</h2>
+      <table class="tabla-carreras">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Nivel</th>
+            <th>Escuela</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- bachilleratos -->
+        <tr><td>Bachillerato en Ingeniería del Software</td><td>Bachillerato</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Bachillerato en Ciberseguridad</td><td>Bachillerato</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Bachillerato en Sistemas de Información</td><td>Bachillerato</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Bachillerato en Tecnologías de la Información y Comunicación</td><td>Bachillerato</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Bachillerato en Administración de Empresas (IA)</td><td>Bachillerato</td><td>Escuela de Negocios Digitales</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+
+        <!-- maestrías -->
+        <tr><td>Maestría Profesional en Analítica de Datos</td><td>Maestría</td><td>Escuela de Datos</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Maestría en Bases de Datos con Analítica</td><td>Maestría</td><td>Escuela de Datos</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Maestría Profesional en Ciberseguridad y Seguridad de la Información</td><td>Maestría</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Maestría en Ingeniería del Software (Arquitectura y Diseño)</td><td>Maestría</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Maestría en Ingeniería del Software (IA Aplicada)</td><td>Maestría</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+
+        <!-- técnicos: ciberseguridad, redes e infraestructura -->
+        <tr><td>Técnico en Ciberseguridad / Seguridad de la Información</td><td>Técnico</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Seguridad Ofensiva (Red Team)</td><td>Técnico</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Seguridad Defensiva (Blue Team)</td><td>Técnico</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Operaciones de Ciberseguridad con IA</td><td>Técnico</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Seguridad IoT & Sistemas Conectados</td><td>Técnico</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Auditoría, Riesgo y Gobierno de Ciberseguridad</td><td>Técnico</td><td>Escuela de Ciberseguridad</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Redes - CCNA</td><td>Técnico</td><td>Escuela de Redes</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Redes, Soporte y Ciberseguridad</td><td>Técnico</td><td>Escuela de Redes</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Soporte Técnico (IT / Cloud Support Specialist)</td><td>Técnico</td><td>Escuela de Infraestructura</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Infraestructura y Telecomunicaciones</td><td>Técnico</td><td>Escuela de Infraestructura</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Amazon Web Services (AWS)</td><td>Técnico</td><td>Escuela de Infraestructura</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Automatización de Infraestructura</td><td>Técnico</td><td>Escuela de Infraestructura</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+
+        <!-- técnicos: desarrollo de software -->
+        <tr><td>Técnico en Desarrollo de Software</td><td>Técnico</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Programación con Asistencia en IA</td><td>Técnico</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Desarrollo y Diseño Web (Regular y Avanzado)</td><td>Técnico</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Ingeniería del Software</td><td>Técnico</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Ingeniería Robótica</td><td>Técnico</td><td>Escuela de Informática</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+
+        <!-- técnicos: datos y analítica -->
+        <tr><td>Técnico en Analista de Datos (Data Analyst)</td><td>Técnico</td><td>Escuela de Datos</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Ingeniería de Datos (Data Engineer)</td><td>Técnico</td><td>Escuela de Datos</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Business Analytics</td><td>Técnico</td><td>Escuela de Datos</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Business Intelligence (y Herramientas de BI)</td><td>Técnico</td><td>Escuela de Datos</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+
+        <!-- técnicos: administración y negocios digitales -->
+        <tr><td>Técnico en Administración de Empresas / Administración Digital</td><td>Técnico</td><td>Escuela de Negocios Digitales</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Administración de Proyectos Informáticos</td><td>Técnico</td><td>Escuela de Negocios Digitales</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Sistemas de Información para la Transformación Digital</td><td>Técnico</td><td>Escuela de Negocios Digitales</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico Auxiliar Contable Digital para Centros de Servicios Compartidos (SSC)</td><td>Técnico</td><td>Escuela de Negocios Digitales</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        <tr><td>Técnico en Servicio al Cliente Digital</td><td>Técnico</td><td>Escuela de Negocios Digitales</td><td><button class="btn-editar">Editar</button><button class="btn-eliminar">Eliminar</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- formulario nueva carrera -->
+    <section class="form-nueva">
+      <h2>Registrar nueva carrera</h2>
+
+      <!-- formulario principal -->
+      <form action="#" method="post" aria-label="Formulario de registro de carreras">
+        <fieldset>
+          <legend>Datos de la carrera</legend>
+
+          <!-- campos obligatorios -->
+          <div class="campo">
+            <label for="nombre">Nombre de la carrera <span class="requerido">*</span></label>
+            <input type="text" id="nombre" name="nombre" required 
+                   placeholder="ejemplo: Bachillerato en Ingeniería del Software">
+          </div>
+
+          <div class="campo">
+            <label for="nivel">Nivel académico <span class="requerido">*</span></label>
+            <select id="nivel" name="nivel" required>
+              <option value="">Seleccionar nivel</option>
+              <option value="bachillerato">Bachillerato</option>
+              <option value="maestria">Maestría</option>
+              <option value="tecnico">Técnico</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="escuela">Escuela <span class="requerido">*</span></label>
+            <select id="escuela" name="escuela" required>
+              <option value="">Seleccionar escuela</option>
+              <option value="escuela-de-informatica">Escuela de Informática</option>
+              <option value="escuela-de-ciberseguridad">Escuela de Ciberseguridad</option>
+              <option value="escuela-de-redes">Escuela de Redes</option>
+              <option value="escuela-de-infraestructura">Escuela de Infraestructura</option>
+              <option value="escuela-de-datos">Escuela de Datos</option>
+              <option value="escuela-de-negocios-digitales">Escuela de Negocios Digitales</option>
+            </select>
+          </div>
+
+          <!-- campos opcionales -->
+          <div class="campo">
+            <label for="duracion">Duración del programa (opcional)</label>
+            <input type="text" id="duracion" name="duracion" 
+                 placeholder="ejemplo: 4 años / 8 cuatrimestres">
+          </div>
+
+          <div class="campo">
+            <label for="modalidad">Modalidad (opcional)</label>
+            <input type="text" id="modalidad" name="modalidad" 
+               placeholder="ejemplo: Presencial / Virtual / Híbrida">
+          </div>
+
+        </fieldset>
+
+        <!-- botón d acción -->
+        <button type="submit" class="boton-enviar">Registrar carrera</button>
+      </form>
+    </section>

@@ -1,0 +1,890 @@
+/* estilos generales del proyecto sistema de egresados        */
+
+/* reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* tipografía y colores institucionales */
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background-color: #f0f4f8; /* gris azulado suave */
+  color: #333; /* color principal de texto */
+  line-height: 1.6;
+}
+
+/* header / encabezado con logo y título */
+header {
+  background-color: #002b5c; /* azul de la u */
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* sombra para dar profundidad */
+}
+
+.logo {
+  width: 180px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1rem;
+  color: #cce0ff; /* azul claro para contraste */
+}
+
+/* contenedor principal del formulario */
+main {
+  max-width: 700px;
+  margin: 2rem auto;
+  background-color: white;
+  padding: 2.5rem;
+  border-radius: 12px; /* bordes redondeados */
+  box-shadow: 0 0 20px rgba(0,0,0,0.1); /* sombra ligera */
+}
+
+/* título del formulario */
+h2 {
+  text-align: center;
+  color: #002b5c;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+
+/* estructura del formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* espacio entre campos */
+}
+
+fieldset {
+  border: none;
+  margin-bottom: 1rem;
+}
+
+legend {
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #002b5c;
+  font-size: 1.1rem;
+}
+
+/* campos individuales */
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 0.4rem;
+  font-weight: bold;
+  color: #002b5c;
+  font-size: 0.95rem;
+}
+
+.requerido {
+  color: #d62828; /* rojo (obligatorio) */
+  font-weight: bold;
+}
+
+input {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* efecto al enfocar un campo */
+input:focus {
+  border-color: #0056a3;
+  box-shadow: 0 0 5px rgba(0,86,163,0.3);
+  outline: none;
+}
+
+/* botones de acción */
+.agregar-lugar {
+  background-color: #00b4d8; /* azul vibrante */
+  color: white;
+  border: none;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.agregar-lugar:hover {
+  background-color: #0096c7; /* tono más oscuro (mouse sobre texto) */
+}
+
+.boton-enviar {
+  background-color: #002b5c;  /* azul de la u */
+  color: white;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-enviar:hover {
+  background-color: #004080;
+  transform: scale(1.03); /* efecto crecimiento (mouse sobre texto)*/
+}
+
+/* paginicio tarjetas con imágenes */
+.card {
+  background: #fff;
+  color: #002b5c;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1rem;
+}
+
+.card h2 {
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+
+
+/* LOGIN - INSTITUCIONAL */
+
+.login-body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #002b5c 50%, #f0f4f8 50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo-login {
+  width: 130px;
+  margin-bottom: 1rem;
+}
+
+.login-box h2 {
+  color: #002b5c;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.login-box p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-box input {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-box input:focus {
+  border-color: #0056a3;
+  box-shadow: 0 0 5px rgba(0,86,163,0.3);
+  outline: none;
+}
+
+.password-container {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+  color: #555;
+}
+
+.forgot {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.boton-enviar {
+  background-color: #002b5c;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-enviar:hover {
+  background-color: #004080;
+  transform: scale(1.03);
+}
+
+.divider {
+  margin: 1.5rem 0;
+  color: #777;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background-color: #ccc;
+}
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+.google-btn {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+.google-btn:hover {
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* LOGin */
+.login-body {
+  font-family: Arial, Helvetica, sans-serif; /* fuentes estándar */
+  background: linear-gradient(135deg, #002b5c, #004080);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  padding: 2rem;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+.logo-login {
+  width: 120px;
+  margin-bottom: 1rem;
+}
+.login-box h2 {
+  color: #002b5c;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 1px 1px 2px #ccc;
+}
+.login-box p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.login-box input {
+  padding: 0.75rem;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, transform 0.2s ease;
+}
+.login-box input:focus {
+  border-color: #00b4d8;
+  transform: scale(1.02);
+  outline: none;
+}
+.password-container {
+  position: relative;
+}
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+  color: #555;
+}
+.forgot {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #0066cc;
+  text-decoration: none;
+}
+.boton-enviar {
+  background-color: #002b5c;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.boton-enviar:hover {
+  background-color: #004080;
+  transform: scale(1.05);
+}
+.divider {
+  margin: 1.5rem 0;
+  color: #777;
+  font-size: 0.9rem;
+  position: relative;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background-color: #ccc;
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+.google-btn {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+.google-btn:hover {
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+/* animación de entrada reutilizable */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animacion-entrada {
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* sign up - estilo coherente con login */
+.login-container {
+  width: 100%;
+  max-width: 450px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  padding: 2rem;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+/* título principal dentro del formulario */
+.login-box h2 {
+  color: #002b5c;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 1px 1px 2px #ccc;
+}
+/* texto descriptivo debajo del título */
+.login-box p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+/* estructura del formulario en columna */
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+/* campos de entrada y selector con estilo uniforme */
+.login-box input, .login-box select {
+  padding: 0.75rem;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, transform 0.2s ease;
+}
+/* efecto al enfocar campos para dar feedback */
+.login-box input:focus, .login-box select:focus {
+  border-color: #00b4d8;
+  transform: scale(1.02);
+  outline: none;
+}
+
+/* estilo del selector de rol */
+.login-box select {
+  background-color: #f9f9f9;
+  cursor: pointer;
+}
+/* botón principal para enviar formulario */
+.boton-enviar {
+  background-color: #002b5c;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+/* efecto hover para el botón enviar */
+.boton-enviar:hover {
+  background-color: #004080;
+  transform: scale(1.05);
+}
+/* estilo simple para el botón mostrar dentro del campo de contraseña */
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  background: none;
+  border: none;
+  color: #0066cc;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+/* cambio de color al pasar el mouse para dar feedback visual */
+.toggle-password:hover {
+  color: #004080;
+}
+
+/* perfil de egresado */
+/* Tarjetas de perfil */
+/* listado de egresados */
+/* Título del listado */
+.perfil-listado h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #002b5c;
+  font-weight: 700;
+  margin-bottom: 2.5rem; /* espacio entre el título y las tarjetas */
+}
+
+/* Contenedor del listado de egresados */
+.perfil-listado {
+  display: flex;
+  flex-direction: column; /* coloca las tarjetas una debajo de otra */
+  align-items: center; /* centra horizontalmente las tarjetas */
+  gap: 2rem; /* espacio entre tarjetas */
+  margin: 0 auto; /* centra el bloque completo */
+  padding-bottom: 2rem; /* espacio inferior */
+}
+
+/* Tarjetas individuales */
+.perfil-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 43, 92, 0.2);
+  width: 300px;
+  text-align: center;
+  padding: 1.5rem;
+  transition: transform 0.3s ease;
+}
+.perfil-card:hover {
+  transform: translateY(-5px);
+}
+/* Imagen de perfil */
+.perfil-foto {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 3px solid #0077b6;
+}
+
+/* Texto dentro de la tarjeta */
+.perfil-nombre {
+  font-size: 1.3rem;
+  color: #002b5c;
+  font-weight: bold;
+}
+.perfil-area {
+  font-size: 0.95rem;
+  color: #0077b6;
+  margin-bottom: 0.5rem;
+}
+.perfil-carrera {
+  font-size: 0.9rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* Botones institucionales */
+.btn-editar, .btn-eliminar {
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-editar {
+  background-color: #002b5c;
+  color: #fff;
+  margin-right: 0.5rem;
+}
+.btn-editar:hover {
+  background-color: #004080;
+  transform: scale(1.05);
+}
+.btn-eliminar {
+  background-color: #0077b6;
+  color: #fff;
+}
+.btn-eliminar:hover {
+  background-color: #0096c7;
+  transform: scale(1.05);
+}
+/* Íconos PNG dentro de botones */
+.icono {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+}
+
+/* Título del listado */
+.listado h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #002b5c;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+/* Tabla general */
+.tabla-egresados {
+  width: 95%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 43, 92, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+/* Encabezado */
+.tabla-egresados thead {
+  background-color: #002b5c;
+  color: #ffffff;
+}
+.tabla-egresados th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #004080;
+}
+/* Celdas del cuerpo */
+.tabla-egresados td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  color: #333;
+  vertical-align: middle;
+}
+/* Alternancia de filas */
+.tabla-egresados tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+/* Hover para filas */
+.tabla-egresados tbody tr:hover {
+  background-color: #eaf2f8;
+  transition: background-color 0.3s ease;
+}
+/* Botones dentro de la tabla */
+.btn-editar, .btn-eliminar {
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-size: 0.85rem;
+}
+.btn-editar {
+  background-color: #002b5c;
+  color: #fff;
+  margin-right: 0.4rem;
+}
+.btn-editar:hover {
+  background-color: #004080;
+  transform: scale(1.05);
+}
+.btn-eliminar {
+  background-color: #0077b6;
+  color: #fff;
+}
+.btn-eliminar:hover {
+  background-color: #0096c7;
+  transform: scale(1.05);
+}
+/* Íconos PNG dentro de botones */
+.icono {
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+}
+/* Ajuste visual general */
+.listado {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.perfil-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.perfil-section h2 {
+  color: #002b5c;
+  margin-bottom: 1rem;
+}
+.perfil-section ul {
+  list-style: none;
+  padding: 0;
+}
+.perfil-section li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+.btn-editar {
+  background-color: #00b4d8;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease;
+}
+.btn-editar:hover {
+  background-color: #0096c7;
+}
+.tabla-titulos {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.tabla-titulos th, .tabla-titulos td {
+  border: 1px solid #ccc;
+  padding: 0.7rem;
+  text-align: center;
+}
+.tabla-titulos th {
+  background-color: #002b5c;
+  color: white;
+}
+
+/* filtros de búsqueda */
+.filtros {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #eef4fb;
+  border-radius: 10px;
+}
+.form-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.form-filtros input, .form-filtros select {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* tabla de egresados */
+.tabla-egresados {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.tabla-egresados th, .tabla-egresados td {
+  border: 1px solid #ccc;
+  padding: 0.7rem;
+  text-align: center;
+}
+.tabla-egresados th {
+  background-color: #002b5c;
+  color: white;
+}
+.btn-editar {
+  background-color: #00b4d8;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+.btn-editar:hover {
+  background-color: #0096c7;
+}
+.btn-eliminar {
+  background-color: #d62828;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-eliminar:hover {
+  background-color: #a4161a;
+}
+
+/* tabla de carreras */
+.tabla-carreras {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.tabla-carreras th, .tabla-carreras td {
+  border: 1px solid #ccc;
+  padding: 0.7rem;
+  text-align: center;
+}
+.tabla-carreras th {
+  background-color: #002b5c;
+  color: white;
+}
+
+/* botón editar - azul intenso */
+.btn-editar {
+  background-color: #002b5c; /* azul institucional fuerte */
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-editar:hover {
+  background-color: #004080; /* tono más claro al pasar el mouse */
+  transform: scale(1.05);
+}
+
+/* botón eliminar - azul claro */
+.btn-eliminar {
+  background-color: #0077b6; /* azul complementario más vivo */
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-eliminar:hover {
+  background-color: #0096c7; /* tono más claro al pasar el mouse */
+  transform: scale(1.05);
+}
+
+
+
+/* Animación de entrada */
+.animacion-entrada {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animación al escoger una opción (hover/click) */
+.card:hover {
+  transform: scale(1.05) rotate(1deg);
+  transition: transform 0.3s ease;
+}
+
+.card:active {
+  animation: bounce 0.4s;
+}
+
+@keyframes bounce {
+  0%   { transform: scale(0.95); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+
+
+/* footer / pie de página */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}

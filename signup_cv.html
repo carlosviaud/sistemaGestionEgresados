@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de cuenta - Universidad CENFOTEC</title>
+  <meta name="description" content="Formulario de creación de cuenta para el sistema de egresados de la Universidad CENFOTEC.">
+  <link rel="stylesheet" href="css/estilosss_generales.css">
+</head>
+<body class="login-body">
+
+  <!-- contenedor principal -->
+  <div class="login-container animacion-entrada">
+    <div class="login-box">
+      <img src="assets_elementos_multimedia/imagenesss/cenfologo.png" alt="Logo Universidad CENFOTEC" class="logo-login">
+      <h2>Crear cuenta en el sistema</h2>
+      <p>Completar datos para registrar</p>
+      <a href="paginicio_cv.html" class="btn-volver">← Volver al inicio</a>
+
+      <form action="#" method="post" aria-label="Formulario de registro de cuenta">
+        <div class="campo">
+          <label for="nombre">Nombre completo <span class="requerido">*</span></label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Ejemplo: Carlos Viaud">
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo institucional <span class="requerido">*</span></label>
+          <input type="email" id="correo" name="correo" required placeholder="ejemplo@ucenfotec.ac.cr">
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña <span class="requerido">*</span></label>
+          <input type="password" id="password" name="password" required placeholder="********">
+        </div>
+
+        <div class="campo">
+          <label for="confirmar">Confirmar contraseña <span class="requerido">*</span></label>
+          <input type="password" id="confirmar" name="confirmar" required placeholder="********">
+        </div>
+
+        <div class="campo">
+          <label for="rol">Rol dentro de la universidad <span class="requerido">*</span></label>
+          <select id="rol" name="rol" required>
+            <option value="">Selecciona tu rol</option>
+            <option value="registro">Personal de Registro</option>
+            <option value="bienestar">Bienestar Estudiantil</option>
+            <option value="coordinador">Coordinador de carrera</option>
+            <option value="decano">Decano de escuela</option>
+            <option value="admin">Administrador del sistema</option>
+            <option value="empleabilidad">Equipo de empleabilidad</option>
+            <option value="comunicacion">Comunicación institucional</option>
+            <option value="mentor">Mentor voluntario</option>
+            <option value="profesor">Profesor invitado</option>
+            <option value="extension">Equipo de extensión universitaria</option>
+          </select>
+        </div>
+
+        
+        <!-- botón pra enviar datos -->
+        <button type="submit" class="boton-enviar">Registrarse</button>
+      </form>
+
+      <p class="forgot">¿Ya tiene una cuenta? <a href="login_cv.html">Iniciar sesión aquí</a></p>
+    </div>
+  </div>
+
+  <!-- pie d pagina créditos -->
+  <footer>
+    <p>Iniciar sesión — Sistema de Gestión de Egresados de CENFOTEC. Diseñado por Carlos Viaud.</p>
+  </footer>
+</body>
+</html>
