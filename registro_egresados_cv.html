@@ -1,15 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <!-- datos básicos -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registro manual de egresados</title>
   <meta name="description" content="Formulario de registro manual de egresados para la Universidad CENFOTEC.">
+
+  <!-- hoja estilos (general) -->
   <link rel="stylesheet" href="css/estilosss_generales.css">
+
+  <!-- Librería SweetAlert2 para mensajes -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Archivo JavaScript principal -->
+  <script src="js/registro.js" defer></script>
 </head>
 <body>
 
-  <!-- header / encabezado con logo y título -->
+  <!-- HEADER / encabezado institucional -->
   <header>
     <div class="encabezado">
       <img src="assets_elementos_multimedia/imagenesss/cenfologo.png" alt="Logo Universidad CENFOTEC" class="logo">
@@ -19,35 +28,35 @@
     </div>
   </header>
 
-  <!-- contenido de formulario -->
+  <!-- MAIN / contenido principal -->
   <main class="contenedor-formulario animacion-entrada">
     <section aria-labelledby="titulo-formulario" class="contenedor-formulario">
       <h2 id="titulo-formulario">Formulario de registro</h2>
 
-      <!-- formulario principal -->
-      <form action="#" method="post" aria-label="Formulario de registro de egresados">
+      <!-- FORMULARIO PRINCIPAL -->
+      <form id="form-egresado" aria-label="Formulario de registro de egresados">
         <fieldset>
           <legend>Datos del egresado</legend>
 
-          <!-- campos obligatorios -->
+          <!-- Campos obligatorios -->
           <div class="campo">
             <label for="identificacion">Identificación <span class="requerido">*</span></label>
-            <input type="text" id="identificacion" name="identificacion" required pattern="[0-9]{9}" placeholder="ejemplo: 119590709">
+            <input type="text" id="identificacion" name="identificacion" required placeholder="ejemplo: 119590709">
           </div>
 
           <div class="campo">
-            <label for="nombre">Nombre completo de persona egresada <span class="requerido">*</span></label>
+            <label for="nombre">Nombre completo <span class="requerido">*</span></label>
             <input type="text" id="nombre" name="nombre" required placeholder="ejemplo: Carlos Viaud">
           </div>
 
           <div class="campo">
             <label for="correo">Correo electrónico <span class="requerido">*</span></label>
-            <input type="email" id="correo" name="correo" required placeholder="ejemplo: cviaudu@ucenfotec.ac.cr">
+            <input type="text" id="correo" name="correo" required placeholder="ejemplo: cviaudu@ucenfotec.ac.cr">
           </div>
 
           <div class="campo">
             <label for="telefono">Teléfono <span class="requerido">*</span></label>
-            <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{8}" placeholder="ejemplo: 70241937">
+            <input type="text" id="telefono" name="telefono" required placeholder="ejemplo: 70241937">
           </div>
 
           <div class="campo">
@@ -55,7 +64,7 @@
             <input type="date" id="fecha" name="fecha" required>
           </div>
 
-          <!-- campos opcionales -->
+          <!-- Campos opcionales -->
           <div class="campo">
             <label for="carrera">Carrera cursada (opcional)</label>
             <input type="text" id="carrera" name="carrera" placeholder="ejemplo: Sistemas de Información">
@@ -67,20 +76,20 @@
           </div>
 
           <div class="campo">
-            <label for="posicion">Posición actual de trabajo (opcional)</label>
+            <label for="posicion">Posición actual (opcional)</label>
             <input type="text" id="posicion" name="posicion" placeholder="ejemplo: Desarrollador de Software en Microsoft">
           </div>
         </fieldset>
 
-        <!-- botón de acción -->
+        <!-- Botón de acción -->
         <button type="submit" class="boton-enviar">Registrar egresado</button>
       </form>
     </section>
   </main>
 
-  <!-- footer / pie de página con info -->
+  <!-- FOOTER / pie de página -->
   <footer>
-    <p>registro Engresados Universidad CENFOTEC 2026.</p>
+    <p>Universidad CENFOTEC 2026 — Sistema de Gestión de Egresados. Diseñado por Carlos Viaud.</p>
   </footer>
 </body>
 </html>

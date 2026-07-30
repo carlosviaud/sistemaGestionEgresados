@@ -6,6 +6,8 @@
   <title>Perfiles de egresados</title>
   <meta name="description" content="Perfiles de egresados en el sistema de gestión de la Universidad CENFOTEC.">
   <link rel="stylesheet" href="css/estilosss_generales.css">
+  <!-- librería sweetalert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
 
@@ -14,65 +16,21 @@
     <div class="encabezado">
       <img src="assets_elementos_multimedia/imagenesss/cenfologo.png" alt="Logo Universidad CENFOTEC" class="logo">
       <h1>Perfiles de egresados</h1>
-      <p>Consultar y actualización de información profesional.</p>
-      <a href="paginicio_cv.html" class="btn-volver">← Volver al inicio</a>
+      <p>consultar y actualización de información profesional.</p>
+      <a href="paginicio_cv.html" class="btn-volver">← volver al inicio</a>
     </div>
   </header>
 
-  <!-- contenido prin -->
+  <!-- main -->
   <main class="contenedor-formulario animacion-entrada">
     <section class="perfil-listado">
       <h2>Listado de egresados</h2>
-
-      <!-- perfil 1 -->
-      <article class="perfil-card">
-        <img src="assets_elementos_multimedia/imagenesss/egresado1.png" alt="Foto de Carlos Viaud" class="perfil-foto">
-        <h3 class="perfil-nombre">Carlos Viaud</h3>
-        <p class="perfil-area">Desarrollador de Software — Microsoft</p>
-        <p class="perfil-carrera">Bachillerato en Sistemas de Información (2024)</p>
-        <div class="perfil-botones">
-          <button class="btn-editar">
-            <img src="assets_elementos_multimedia/imagenesss/editar.png" alt="Editar" class="icono"> Editar
-          </button>
-          <button class="btn-eliminar">
-            <img src="assets_elementos_multimedia/imagenesss/eliminar.png" alt="Eliminar" class="icono"> Eliminar
-          </button>
-        </div>
-      </article>
-
-      <!-- tarjeta 2 -->
-      <article class="perfil-card">
-        <img src="assets_elementos_multimedia/imagenesss/egresado2.png" alt="Foto de María Fernández" class="perfil-foto">
-        <h3 class="perfil-nombre">María Fernández</h3>
-        <p class="perfil-area">Ingeniera de QA — Intel</p>
-        <p class="perfil-carrera">Maestría en Gestión de Proyectos TI (2025)</p>
-        <div class="perfil-botones">
-          <button class="btn-editar">
-            <img src="assets_elementos_multimedia/imagenesss/editar.png" alt="Editar" class="icono"> Editar
-          </button>
-          <button class="btn-eliminar">
-            <img src="assets_elementos_multimedia/imagenesss/eliminar.png" alt="Eliminar" class="icono"> Eliminar
-          </button>
-        </div>
-      </article>
-
-      <!-- egresado 3 -->
-      <article class="perfil-card">
-        <img src="assets_elementos_multimedia/imagenesss/egresado3.png" alt="Foto de José Ramírez" class="perfil-foto">
-        <h3 class="perfil-nombre">José Ramírez</h3>
-        <p class="perfil-area">Arquitecto Cloud — Amazon</p>
-        <p class="perfil-carrera">Bachillerato en Ingeniería de Software (2021)</p>
-        <div class="perfil-botones">
-          <button class="btn-editar">
-            <img src="assets_elementos_multimedia/imagenesss/editar.png" alt="Editar" class="icono"> Editar
-          </button>
-          <button class="btn-eliminar">
-            <img src="assets_elementos_multimedia/imagenesss/eliminar.png" alt="Eliminar" class="icono"> Eliminar
-          </button>
-        </div>
-      </article>
+      <!-- tarjetas se insertan con js -->
     </section>
   </main>
+
+  <!-- script -->
+  <script src="js/perfilEgresados.js"></script>
 
   <!-- footer -->
   <footer>

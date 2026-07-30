@@ -6,6 +6,7 @@
   <title>Registro de cuenta - Universidad CENFOTEC</title>
   <meta name="description" content="Formulario de creación de cuenta para el sistema de egresados de la Universidad CENFOTEC.">
   <link rel="stylesheet" href="css/estilosss_generales.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="login-body">
 
@@ -13,60 +14,63 @@
   <div class="login-container animacion-entrada">
     <div class="login-box">
       <img src="assets_elementos_multimedia/imagenesss/cenfologo.png" alt="Logo Universidad CENFOTEC" class="logo-login">
-      <h2>Crear cuenta en el sistema</h2>
-      <p>Completar datos para registrar</p>
-      <a href="paginicio_cv.html" class="btn-volver">← Volver al inicio</a>
+      <h2>crear cuenta en el sistema</h2>
+      <p>completar datos para registrar</p>
+      <a href="paginicio_cv.html" class="btn-volver">← volver al inicio</a>
 
-      <form action="#" method="post" aria-label="Formulario de registro de cuenta">
+      <!-- formulario principal -->
+      <form id="form-signup" aria-label="formulario de registro de cuenta">
         <div class="campo">
-          <label for="nombre">Nombre completo <span class="requerido">*</span></label>
-          <input type="text" id="nombre" name="nombre" required placeholder="Ejemplo: Carlos Viaud">
+          <label for="nombre">nombre completo <span class="requerido">*</span></label>
+          <input type="text" id="nombre" name="nombre" required placeholder="ejemplo: carlos viaud">
         </div>
 
         <div class="campo">
-          <label for="correo">Correo institucional <span class="requerido">*</span></label>
+          <label for="correo">correo institucional <span class="requerido">*</span></label>
           <input type="email" id="correo" name="correo" required placeholder="ejemplo@ucenfotec.ac.cr">
         </div>
 
         <div class="campo">
-          <label for="password">Contraseña <span class="requerido">*</span></label>
+          <label for="password">contraseña <span class="requerido">*</span></label>
           <input type="password" id="password" name="password" required placeholder="********">
         </div>
 
         <div class="campo">
-          <label for="confirmar">Confirmar contraseña <span class="requerido">*</span></label>
+          <label for="confirmar">confirmar contraseña <span class="requerido">*</span></label>
           <input type="password" id="confirmar" name="confirmar" required placeholder="********">
         </div>
 
         <div class="campo">
-          <label for="rol">Rol dentro de la universidad <span class="requerido">*</span></label>
+          <label for="rol">rol dentro de la universidad <span class="requerido">*</span></label>
           <select id="rol" name="rol" required>
-            <option value="">Selecciona tu rol</option>
-            <option value="registro">Personal de Registro</option>
-            <option value="bienestar">Bienestar Estudiantil</option>
-            <option value="coordinador">Coordinador de carrera</option>
-            <option value="decano">Decano de escuela</option>
-            <option value="admin">Administrador del sistema</option>
-            <option value="empleabilidad">Equipo de empleabilidad</option>
-            <option value="comunicacion">Comunicación institucional</option>
-            <option value="mentor">Mentor voluntario</option>
-            <option value="profesor">Profesor invitado</option>
-            <option value="extension">Equipo de extensión universitaria</option>
+            <option value="">selecciona tu rol</option>
+            <option value="registro">personal de registro</option>
+            <option value="bienestar">bienestar estudiantil</option>
+            <option value="coordinador">coordinador de carrera</option>
+            <option value="decano">decano de escuela</option>
+            <option value="admin">administrador del sistema</option>
+            <option value="empleabilidad">equipo de empleabilidad</option>
+            <option value="comunicacion">comunicación institucional</option>
+            <option value="mentor">mentor voluntario</option>
+            <option value="profesor">profesor invitado</option>
+            <option value="extension">equipo de extensión universitaria</option>
           </select>
         </div>
 
-        
-        <!-- botón pra enviar datos -->
-        <button type="submit" class="boton-enviar">Registrarse</button>
+        <!-- botón de acción -->
+        <button type="submit" class="boton-enviar">registrarse</button>
       </form>
 
-      <p class="forgot">¿Ya tiene una cuenta? <a href="login_cv.html">Iniciar sesión aquí</a></p>
+      <p class="forgot">¿ya tiene una cuenta? <a href="login_cv.html">iniciar sesión aquí</a></p>
     </div>
   </div>
 
-  <!-- pie d pagina créditos -->
+  <!-- pie de página -->
   <footer>
-    <p>Iniciar sesión — Sistema de Gestión de Egresados de CENFOTEC. Diseñado por Carlos Viaud.</p>
+    <p>registro de cuenta — sistema de gestión de egresados de cenfotec. diseñado por carlos viaud.</p>
   </footer>
+
+  <!-- script de signup -->
+  <script src="js/signup.js"></script>
 </body>
 </html>

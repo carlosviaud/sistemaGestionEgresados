@@ -6,10 +6,12 @@
   <title>Gestión de egresados</title>
   <meta name="description" content="Gestión de egresados en el sistema de la Universidad CENFOTEC.">
   <link rel="stylesheet" href="css/estilosss_generales.css">
+  <!-- sweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
 
-  <!-- encabezado de la institución -->
+  <!-- header / encabezado -->
   <header>
     <div class="encabezado">
       <img src="assets_elementos_multimedia/imagenesss/cenfologo.png" alt="Logo Universidad CENFOTEC" class="logo">
@@ -22,25 +24,18 @@
   <!-- contenido prin -->
   <main class="contenedor-formulario animacion-entrada">
 
-    <!-- filtros para l búsqueda -->
+    <!-- FILTROS DE BÚSQUEDA -->
     <section class="filtros">
       <h2>Buscar egresados</h2>
       <form action="#" method="get" class="form-filtros">
         <input type="text" name="nombre" placeholder="Nombre">
         <input type="text" name="carrera" placeholder="Carrera">
-        <input type="text" name="escuela" placeholder="Escuela">
         <input type="number" name="anio" placeholder="Año de graduación">
-        <select name="programa">
-          <option value="">Tipo de programa</option>
-          <option value="tecnico">Técnico</option>
-          <option value="bachillerato">Bachillerato</option>
-          <option value="maestria">Maestría</option>
-        </select>
         <button type="submit" class="boton-enviar">Filtrar</button>
       </form>
     </section>
 
-    <!-- listado de egresados -->
+    <!-- LISTADO DINÁMICO DE EGRESADOS -->
     <section class="listado">
       <h2>Listado de egresados</h2>
       <table class="tabla-egresados">
@@ -56,48 +51,16 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>119590709</td>
-            <td>Carlos Viaud</td>
-            <td>cviaudu@ucenfotec.ac.cr</td>
-            <td>Sistemas de Información</td>
-            <td>2024</td>
-            <td>Desarrollador de Software en Microsoft</td>
-            <td>
-              <button class="btn-editar">Editar</button>
-              <button class="btn-eliminar">Eliminar</button>
-            </td>
-          </tr>
-          <tr>
-            <td>118450321</td>
-            <td>María Fernández</td>
-            <td>mfernandez@ucenfotec.ac.cr</td>
-            <td>Redes Informáticas</td>
-            <td>2022</td>
-            <td>Ingeniera de QA en Intel</td>
-            <td>
-              <button class="btn-editar">Editar</button>
-              <button class="btn-eliminar">Eliminar</button>
-            </td>
-          </tr>
-          <tr>
-            <td>117890654</td>
-            <td>José Ramírez</td>
-            <td>jramirez@ucenfotec.ac.cr</td>
-            <td>Ingeniería de Software</td>
-            <td>2021</td>
-            <td>Arquitecto Cloud en Amazon</td>
-            <td>
-              <button class="btn-editar">Editar</button>
-              <button class="btn-eliminar">Eliminar</button>
-            </td>
-          </tr>
+          <!-- Los registros se insertan dinámicamente con JS -->
         </tbody>
       </table>
     </section>
   </main>
 
-  <!-- pie d página --> 
+  <!-- SCRIPT  -->
+  <script src="js/gestionEgresados.js"></script>
+
+  <!-- pie de página -->
   <footer>
     <p>Universidad CENFOTEC 2026 — Sistema de Gestión de Egresados. Diseñado por Carlos Viaud.</p>
   </footer>
