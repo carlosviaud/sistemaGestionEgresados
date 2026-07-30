@@ -1,3 +1,8 @@
 # sistemaGestionEgresados
+<<<<<<< Updated upstream
 Este proyecto marca el comienzo del desarrollo del sistema de gestión universitaria. En este primer avance, creamos la estructura y el diseño visual usando únicamente HTML y CSS. Logramos una interfaz limpia y accesible que, aunque estática por ahora, es la base sólida y escalable que recibirá la interactividad y lógica en las próximas fases.
 en este segundo avance el sistema dejó de ser estático y ahora es funcional. se agregó javascript para validar formularios, mostrar mensajes claros con sweetalert2 y guardar la información en local storage. también se implementó la creación, edición y eliminación de registros en egresados y carreras, perfiles dinámicos y el manejo de usuarios con signup y login. con esto el proyecto ya tiene lógica básica y una estructura coherente para seguir creciendo.
+=======
+Este proyecto marca el comienzo del desarrollo del sistema de gestión universitaria. En esteprimer avance, creamos la estructura y el diseño visual usando únicamente HTML y CSS. Logramos una interfaz limpia y accesible que, aunque estática por ahora, es la base sólida y escalable que recibirá la interactividad y lógica en las próximas fases.
+en este segundo avance el sistema dejó de ser estático y ahora es funcional. se agregó javascript para validar formularios, mostrar mensajes claros con sweetalert2 y guardar la información en local storage. también se implementó la creación, edición y eliminación de registros en egresados y carreras, perfiles dinámicos y el manejo de usuarios con signup y login. con esto el proyecto ya tiene lógica básica y una estructura coherente para seguir creciendo.
+>>>>>>> Stashed changes
