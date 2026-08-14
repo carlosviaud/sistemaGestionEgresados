@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Referencia al formulario principal
   const form = document.getElementById("form-egresado");
-  const API_URL = "http://localhost:3000/egresado"; // La ruta POST del backend
+  const API_URL = "http://localhost:3000/egresados"; // La ruta POST del backend
 
   // Selección de todos los campos obligatorios (atributo required)
   const campos = form.querySelectorAll("[required]"); // nuevocambio: no mas "input" para incluir <select> o <textarea>
@@ -64,16 +64,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // GUARDAR DATOS EN MONGODB (POST)
   async function guardarEgresado() {
-    // Crear el objeto con los datos del formulario
+    // Crear el objeto con los datos EXACTOS que espera el backend
     const egresado = {
-      id: document.getElementById("identificacion").value.trim(),
-      nombre: document.getElementById("nombre").value.trim(),
-      correo: document.getElementById("correo").value.trim(),
+      identificacion: document.getElementById("identificacion").value.trim(),
+      nombreCompleto: document.getElementById("nombre").value.trim(),
+      correoElectronico: document.getElementById("correo").value.trim(),
       telefono: document.getElementById("telefono").value.trim(),
-      fecha: document.getElementById("fecha").value.trim(),
-      carrera: document.getElementById("carrera").value.trim(),
-      graduacion: document.getElementById("graduacion").value.trim(),
-      posicion: document.getElementById("posicion").value.trim()
+      puestoActual: document.getElementById("posicion").value.trim()
     };
 
     try {
