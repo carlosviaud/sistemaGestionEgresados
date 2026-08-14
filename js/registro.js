@@ -1,30 +1,20 @@
-// ===============================
-// REGISTRO DE EGRESADOS - CENFOTEC
-// ===============================
-// Este script valida los campos del formulario, muestra mensajes con SweetAlert2
-// y guarda los datos en Local Storage para persistencia local.
-// Autor: Carlos Viaud
-// Fecha: Julio 2026
-// ===============================
-
 document.addEventListener("DOMContentLoaded", () => {
   // Referencia al formulario principal
   const form = document.getElementById("form-egresado");
+  const API_URL = "http://localhost:3000/egresado"; // La ruta POST del backend
 
   // Selección de todos los campos obligatorios (atributo required)
   const campos = form.querySelectorAll("input[required]");
 
-  // -------------------------------
-  // FUNCIONES DE VALIDACIÓN
-  // -------------------------------
-  // Cada función devuelve true si el valor es válido, false si no lo es.
+  //funciones de validación para cada campo específico 
+  // funciones devuelven true si el valor es válido, false si no lo es.
 
   // Validar cédula: exactamente 9 dígitos numéricos
   function validarCedula(valor) {
     return /^[0-9]{9}$/.test(valor);
   }
 
-  // Validar correo electrónico con expresión regular estándar
+  //validar correo electrónico con expresión regular estándar
   function validarCorreo(valor) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
   }
@@ -34,12 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return /^[0-9]{8}$/.test(valor);
   }
 
-  // -------------------------------
   // RESALTAR CAMPOS CON ERROR
-  // -------------------------------
   // Esta función recorre todos los campos obligatorios,
-  // aplica la clase .input-error si hay error,
-  // y acumula mensajes personalizados para mostrar en SweetAlert2.
+  // aplica la clase .input-error si hay error, y acumula mensajes personalizados para mostrar en SweetAlert2.
   function resaltarErrores() {
     let error = false;
     let mensajesError = []; // lista de mensajes personalizados
@@ -48,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const valor = input.value.trim();
       let valido = true;
 
-      // Validaciones específicas según el campo
+      // validaciones específicas según el campo
       if (input.id === "identificacion") {
         valido = validarCedula(valor);
         if (!valido) mensajesError.push("La identificación debe tener exactamente 9 dígitos numéricos.");
@@ -75,12 +62,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return { error, mensajesError };
   }
 
-  // -------------------------------
-  // GUARDAR DATOS EN LOCAL STORAGE
-  // -------------------------------
-  // Esta función crea un objeto con los datos del egresado
-  // y lo guarda en Local Storage bajo la clave "egresados".
-  function guardarEgresado() {
+  // GUARDAR DATOS EN MONGODB (POST)
+  async function guardarEgresado() {
+    // Crear el objeto con los datos del formulario
     const egresado = {
       id: document.getElementById("identificacion").value.trim(),
       nombre: document.getElementById("nombre").value.trim(),
@@ -92,19 +76,44 @@ document.addEventListener("DOMContentLoaded", () => {
       posicion: document.getElementById("posicion").value.trim()
     };
 
-    // Obtener lista existente o crear nueva
-    let lista = JSON.parse(localStorage.getItem("egresados")) || [];
-    lista.push(egresado);
+    try {
+      // Hacer la petición POST al backend
+      const respuesta = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json" // Especificar que envío JSON
+        },
+        body: JSON.stringify(egresado) //convertir el objeto js a texto JSON
+      });
 
-    // Guardar en Local Storage
-    localStorage.setItem("egresados", JSON.stringify(lista));
+      if (!respuesta.ok) {
+        throw new Error("Error al guardar en el servidor");
+      }
+
+      //si servidor responde bien, limpiar el formulario y avisar al usuario
+      form.reset();
+
+      Swal.fire({
+        title: "Registro exitoso",
+        text: "El egresado ha sido guardado correctamente en la base de datos.",
+        icon: "success",
+        confirmButtonText: "Aceptar"
+      });
+
+    } catch (error) {
+      console.error("Error al guardar:", error);
+      Swal.fire({
+        title: "Error de conexión",
+        text: "Hubo un problema al intentar guardar el registro. Revisa tu conexión al servidor.",
+        icon: "error",
+        confirmButtonText: "Entendido"
+      });
+    }
   }
 
-  // -------------------------------
   // EVENTO PRINCIPAL DE ENVÍO
-  // -------------------------------
   // Este bloque se ejecuta cuando el usuario envía el formulario.
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault(); // Evita recarga de página
 
     const { error, mensajesError } = resaltarErrores();
@@ -118,16 +127,8 @@ document.addEventListener("DOMContentLoaded", () => {
         confirmButtonText: "Entendido"
       });
     } else {
-      // Guardar y confirmar
-      guardarEgresado();
-      form.reset(); // Limpia el formulario
-
-      Swal.fire({
-        title: "Registro exitoso",
-        text: "El egresado ha sido registrado correctamente.",
-        icon: "success",
-        confirmButtonText: "Aceptar"
-      });
+      // Llamae a la función asíncrona para guardar en la base de datos
+      await guardarEgresado();
     }
   });
 });
