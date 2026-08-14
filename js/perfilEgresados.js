@@ -1,37 +1,49 @@
-//script muestra los perfiles de egresados desde local storage, permite editar y eliminar
+//script muestra los perfiles de egresados desde MongoDB, permite editar y eliminar
 document.addEventListener("DOMContentLoaded", () => {
   const contenedor = document.querySelector(".perfil-listado");
+  const API_URL = "http://localhost:3000/egresados"; // CAMBIO: Usamos la API del backend
+  
+  let perfilesData = []; // Para guardar datos localmente y facilitar la edición
 
-  // mostrar perfiles
-  function mostrarPerfiles() {
+  // mostrar perfiles (GET)
+  async function mostrarPerfiles() {
     contenedor.innerHTML = "<h2>Listado de egresados</h2>";
-    const lista = JSON.parse(localStorage.getItem("egresados")) || [];
+    
+    try {
+      const respuesta = await fetch(API_URL);
+      if (!respuesta.ok) throw new Error("Error de conexión");
+      
+      perfilesData = await respuesta.json();
 
-    lista.forEach((egresado, index) => {
-      const card = document.createElement("article");
-      card.classList.add("perfil-card");
+      perfilesData.forEach((egresado, index) => {
+        const card = document.createElement("article");
+        card.classList.add("perfil-card");
 
-      card.innerHTML = `
-        <img src="assets_elementos_multimedia/imagenesss/egresado${index+1}.png" alt="Foto de ${egresado.nombre}" class="perfil-foto">
-        <h3 class="perfil-nombre">${egresado.nombre}</h3>
-        <p class="perfil-area">${egresado.posicion || "posición no registrada"}</p>
-        <p class="perfil-carrera">${egresado.carrera || "carrera no registrada"} (${egresado.graduacion || "-"})</p>
-        <div class="perfil-botones">
-          <button class="btn-editar" data-index="${index}">
-            <img src="assets_elementos_multimedia/imagenesss/editar.png" alt="Editar" class="icono"> Editar
-          </button>
-          <button class="btn-eliminar" data-index="${index}">
-            <img src="assets_elementos_multimedia/imagenesss/eliminar.png" alt="Eliminar" class="icono"> Eliminar
-          </button>
-        </div>
-      `;
-      contenedor.appendChild(card);
-    });
+        // CAMBIO: Aseguramos una imagen rotativa para el ejemplo (1 al 3) y usamos los nombres del backend
+        card.innerHTML = `
+          <img src="assets_elementos_multimedia/imagenesss/egresado${(index % 3) + 1}.png" alt="Foto de ${egresado.nombreCompleto}" class="perfil-foto">
+          <h3 class="perfil-nombre">${egresado.nombreCompleto}</h3>
+          <p class="perfil-area">${egresado.puestoActual || "posición no registrada"}</p>
+          <p class="perfil-carrera">Carrera no registrada en BD</p>
+          <div class="perfil-botones">
+            <button class="btn-editar" data-id="${egresado._id}">
+              <img src="assets_elementos_multimedia/imagenesss/editar.png" alt="Editar" class="icono"> Editar
+            </button>
+            <button class="btn-eliminar" data-id="${egresado._id}">
+              <img src="assets_elementos_multimedia/imagenesss/eliminar.png" alt="Eliminar" class="icono"> Eliminar
+            </button>
+          </div>
+        `;
+        contenedor.appendChild(card);
+      });
+    } catch (error) {
+      console.error(error);
+      contenedor.innerHTML += "<p>Error al cargar los perfiles.</p>";
+    }
   }
 
-  // eliminar perfil
-  function eliminarPerfil(index) {
-    let lista = JSON.parse(localStorage.getItem("egresados")) || [];
+  // eliminar perfil (DELETE)
+  function eliminarPerfil(id) {
     Swal.fire({
       title: "¿Eliminar egresado?",
       text: "esta acción no se puede deshacer.",
@@ -39,28 +51,33 @@ document.addEventListener("DOMContentLoaded", () => {
       showCancelButton: true,
       confirmButtonText: "sí, eliminar",
       cancelButtonText: "cancelar"
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-        lista.splice(index, 1);
-        localStorage.setItem("egresados", JSON.stringify(lista));
-        mostrarPerfiles();
-        Swal.fire("eliminado", "el egresado ha sido eliminado.", "success");
+        try {
+          const respuesta = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+          if (!respuesta.ok) throw new Error("Error al eliminar");
+          
+          await mostrarPerfiles();
+          Swal.fire("eliminado", "el egresado ha sido eliminado.", "success");
+        } catch (error) {
+          Swal.fire("Error", "No se pudo eliminar el registro", "error");
+        }
       }
     });
   }
 
-  // editar perfil
-  function editarPerfil(index) {
-    let lista = JSON.parse(localStorage.getItem("egresados")) || [];
-    const egresado = lista[index];
+  // editar perfil (PUT)
+  function editarPerfil(id) {
+    const egresado = perfilesData.find(e => e._id === id);
+    if (!egresado) return;
 
     Swal.fire({
       title: "editar egresado",
       html: `
-        <input id="edit-nombre" class="swal2-input" placeholder="nombre" value="${egresado.nombre}">
-        <input id="edit-posicion" class="swal2-input" placeholder="posición" value="${egresado.posicion || ""}">
-        <input id="edit-carrera" class="swal2-input" placeholder="carrera" value="${egresado.carrera || ""}">
-        <input id="edit-graduacion" class="swal2-input" placeholder="año" value="${egresado.graduacion || ""}">
+        <input id="edit-nombre" class="swal2-input" placeholder="nombre" value="${egresado.nombreCompleto}">
+        <input id="edit-posicion" class="swal2-input" placeholder="posición" value="${egresado.puestoActual || ""}">
+        <input id="edit-correo" class="swal2-input" placeholder="correo" value="${egresado.correoElectronico}">
+        <input id="edit-telefono" class="swal2-input" placeholder="teléfono" value="${egresado.telefono}">
       `,
       focusConfirm: false,
       showCancelButton: true,
@@ -68,34 +85,45 @@ document.addEventListener("DOMContentLoaded", () => {
       cancelButtonText: "cancelar",
       preConfirm: () => {
         return {
-          nombre: document.getElementById("edit-nombre").value,
-          posicion: document.getElementById("edit-posicion").value,
-          carrera: document.getElementById("edit-carrera").value,
-          graduacion: document.getElementById("edit-graduacion").value
+          nombreCompleto: document.getElementById("edit-nombre").value,
+          puestoActual: document.getElementById("edit-posicion").value,
+          correoElectronico: document.getElementById("edit-correo").value,
+          telefono: document.getElementById("edit-telefono").value
         };
       }
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-        lista[index] = { ...egresado, ...result.value };
-        localStorage.setItem("egresados", JSON.stringify(lista));
-        mostrarPerfiles();
-        Swal.fire("actualizado", "el perfil ha sido editado correctamente.", "success");
+        try {
+          const respuesta = await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(result.value)
+          });
+
+          if (!respuesta.ok) throw new Error("Error al actualizar");
+          
+          await mostrarPerfiles();
+          Swal.fire("actualizado", "el perfil ha sido editado correctamente.", "success");
+        } catch (error) {
+          Swal.fire("Error", "No se guardaron los cambios", "error");
+        }
       }
     });
   }
 
   // delegar eventos
   contenedor.addEventListener("click", (event) => {
+    // CAMBIO: Ahora buscamos el atributo data-id (que viene de MongoDB)
     if (event.target.closest(".btn-eliminar")) {
-      const index = event.target.closest(".btn-eliminar").getAttribute("data-index");
-      eliminarPerfil(index);
+      const id = event.target.closest(".btn-eliminar").getAttribute("data-id");
+      eliminarPerfil(id);
     }
     if (event.target.closest(".btn-editar")) {
-      const index = event.target.closest(".btn-editar").getAttribute("data-index");
-      editarPerfil(index);
+      const id = event.target.closest(".btn-editar").getAttribute("data-id");
+      editarPerfil(id);
     }
   });
 
-  // mostrar
+  // mostrar al cargar
   mostrarPerfiles();
 });

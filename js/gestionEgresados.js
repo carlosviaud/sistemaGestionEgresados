@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const tablaBody = document.querySelector(".tabla-egresados tbody");
   
-  const API_URL = "http://localhost:3000/egresado"; 
+  const API_URL = "http://localhost:3000/egresados"; // CAMBIO: Se agregó la 's' al final
   
   let egresadosData = []; // Variable temporal para tener los datos a mano sin consultar la base de datos a cada rato
 
@@ -20,16 +20,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       egresadosData.forEach((egresado) => {
         const fila = document.createElement("tr");
-        // MongoDB usa _id
+        // CAMBIO: Se ajustaron los nombres de las propiedades para que coincidan con el backend
         fila.innerHTML = `
-          <td>${egresado._id}</td> 
-          <td>${egresado.nombre}</td>
-          <td>${egresado.correo}</td>
-          <td>${egresado.carrera || "-"}</td>
-          <td>${egresado.graduacion || "-"}</td>
-          <td>${egresado.posicion || "-"}</td>
+          <td>${egresado.identificacion}</td> 
+          <td>${egresado.nombreCompleto}</td>
+          <td>${egresado.correoElectronico}</td>
+          <td>-</td> <!-- Omitido porque carrera no está en el backend -->
+          <td>-</td> <!-- Omitido porque graduacion no está en el backend -->
+          <td>${egresado.puestoActual || "-"}</td>
           <td>
-            <!-- Cambiamos data-index por data-id -->
             <button class="btn-editar" data-id="${egresado._id}">Editar</button>
             <button class="btn-eliminar" data-id="${egresado._id}">Eliminar</button>
           </td>
@@ -79,24 +78,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Swal.fire({
       title: "Editar egresado",
+      // CAMBIO: Se adaptaron los inputs a lo que permite el modelo
       html: `
-        <input id="edit-nombre" class="swal2-input" placeholder="Nombre" value="${egresado.nombre}">
-        <input id="edit-correo" class="swal2-input" placeholder="Correo" value="${egresado.correo}">
-        <input id="edit-carrera" class="swal2-input" placeholder="Carrera" value="${egresado.carrera || ""}">
-        <input id="edit-graduacion" class="swal2-input" placeholder="Año" value="${egresado.graduacion || ""}">
-        <input id="edit-posicion" class="swal2-input" placeholder="Posición" value="${egresado.posicion || ""}">
+        <input id="edit-nombre" class="swal2-input" placeholder="Nombre" value="${egresado.nombreCompleto}">
+        <input id="edit-correo" class="swal2-input" placeholder="Correo" value="${egresado.correoElectronico}">
+        <input id="edit-telefono" class="swal2-input" placeholder="Teléfono" value="${egresado.telefono}">
+        <input id="edit-posicion" class="swal2-input" placeholder="Posición" value="${egresado.puestoActual || ""}">
       `,
       focusConfirm: false,
       showCancelButton: true,
       confirmButtonText: "Guardar cambios",
       cancelButtonText: "Cancelar",
       preConfirm: () => {
+        // CAMBIO: Se devuelven las llaves exactas del modelo
         return {
-          nombre: document.getElementById("edit-nombre").value,
-          correo: document.getElementById("edit-correo").value,
-          carrera: document.getElementById("edit-carrera").value,
-          graduacion: document.getElementById("edit-graduacion").value,
-          posicion: document.getElementById("edit-posicion").value
+          nombreCompleto: document.getElementById("edit-nombre").value,
+          correoElectronico: document.getElementById("edit-correo").value,
+          telefono: document.getElementById("edit-telefono").value,
+          puestoActual: document.getElementById("edit-posicion").value
         };
       }
     }).then(async (result) => {
