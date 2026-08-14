@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Referencia al formulario principal
+  //ref a form
   const form = document.getElementById("form-egresado");
   const API_URL = "http://localhost:3000/egresados"; // La ruta POST del backend
 
-  // Selección de todos los campos obligatorios (atributo required)
+  // selección de todos los campos obligatorios (atributo required)
   const campos = form.querySelectorAll("[required]"); // nuevocambio: no mas "input" para incluir <select> o <textarea>
 
   //funciones de validación para cada campo específico 
@@ -19,14 +19,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
   }
 
-  // Validar teléfono: exactamente 8 dígitos numéricos
+  // Validar teléfono: 8 dígitos numéricos exactos btw
   function validarTelefono(valor) {
     return /^[0-9]{8}$/.test(valor);
   }
 
-  // RESALTAR CAMPOS CON ERROR
-  // Esta función recorre todos los campos obligatorios,
-  // aplica la clase .input-error si hay error, y acumula mensajes personalizados para mostrar en SweetAlert2.
+  //R3SALTAR CAMPOS CON ERROR: recorre todos los campos obligatorios
+  //y tmb aplica clase .input-error si hay error, y acumula mensajes personalizados para mostrar en sweetAlert2
   function resaltarErrores() {
     let error = false;
     let mensajesError = []; // lista de mensajes personalizados
@@ -50,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!valido) mensajesError.push(`El campo "${input.id}" es obligatorio.`);
       }
 
-      // Aplicar clase visual de error si no es válido
+      //4plica clase visual de error si no es válido
       if (!valido) {
         input.classList.add("input-error");
         error = true;
@@ -62,9 +61,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return { error, mensajesError };
   }
 
-  // GUARDAR DATOS EN MONGODB (POST)
+  // GUARDAR DATOS EN MONGODB  el posttttt
   async function guardarEgresado() {
-    // Crear el objeto con los datos EXACTOS que espera el backend
+    //crear el objeto con los datos EXACTOSS que espera el backend
     const egresado = {
       identificacion: document.getElementById("identificacion").value.trim(),
       nombreCompleto: document.getElementById("nombre").value.trim(),
@@ -74,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     try {
-      // Hacer la petición POST al backend
+      //hacer petición post al backend
       const respuesta = await fetch(API_URL, {
         method: "POST",
         headers: {
@@ -97,10 +96,19 @@ document.addEventListener("DOMContentLoaded", () => {
         confirmButtonText: "Aceptar"
       });
 
+      //SINCRONIZAR POST CON GET
+      // Verificar si las funciones de las otras páginas existen y las invoca para actualizar sin recargar
+      if (typeof window.mostrarEgresados === "function") {
+        window.mostrarEgresados();
+      }
+      if (typeof window.mostrarPerfiles === "function") {
+        window.mostrarPerfiles();
+      }
+
     } catch (error) {
       console.error("Error al guardar:", error);
       Swal.fire({
-        title: "Error al procesar", // nuevocambio: Mensaje ajustado
+        title: "Error al procesar", // nuevocambio: mensaje ajustado yurskis
         text: "Hubo un problema al intentar guardar el registro. Revisa tu conexión o los datos enviados.",
         icon: "error",
         confirmButtonText: "Entendido"
@@ -108,10 +116,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // EVENTO PRINCIPAL DE ENVÍO
-  // Este bloque se ejecuta cuando el usuario envía el formulario.
+  //ENVÍO se ejecuta cuando se envía el formulario
   form.addEventListener("submit", async (event) => {
-    event.preventDefault(); // Evita recarga de página
+    event.preventDefault(); // evita recarga de página
 
     const { error, mensajesError } = resaltarErrores();
 
@@ -124,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
         confirmButtonText: "Entendido"
       });
     } else {
-      // Llamae a la función asíncrona para guardar en la base de datos
+      //Llamae a la función asíncrona para guardar en la bd
       await guardarEgresado();
     }
   });

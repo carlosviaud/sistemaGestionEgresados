@@ -2,11 +2,11 @@
 document.addEventListener("DOMContentLoaded", () => {
   const tablaBody = document.querySelector(".tabla-egresados tbody");
   
-  const API_URL = "http://localhost:3000/egresados"; // CAMBIO: Se agregó la 's' al final
+  const API_URL = "http://localhost:3000/egresados";
   
-  let egresadosData = []; // Variable temporal para tener los datos a mano sin consultar la base de datos a cada rato
+  let egresadosData = []; //v4riable temporal para tener los datos a mano sin consultar la base de datos a cada rato
 
-  // MOSTRAR EGRESADOS EN LA TABLA (GET)
+  // mostrar los egresados en tabla (GET)
   async function mostrarEgresados() {
     tablaBody.innerHTML = ""; // limpiar tabla
     
@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const respuesta = await fetch(API_URL);
       if (!respuesta.ok) throw new Error("Error al obtener los datos del servidor");
       
-      //respuesta a JSON y la guardamos
+      //respuesta a JSON
       egresadosData = await respuesta.json();
 
       egresadosData.forEach((egresado) => {
@@ -41,6 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  //Hacer la función de GET global para que el formulario post pueda invocarla y actualizar la tabla
+  window.mostrarEgresados = mostrarEgresados;
+
   //ELIMINAR EGRESADO 
   function eliminarEgresado(id) {
     Swal.fire({
@@ -53,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          //DELETE al backend
+          //delete al backend
           const respuesta = await fetch(`${API_URL}/${id}`, {
             method: "DELETE"
           });
@@ -70,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  //EDITAR EGRESADO (PUT)
+  //EDITAR EGRESADO PUT
   function editarEgresado(id) {
     // Buscar al egresado específico usando su ID
     const egresado = egresadosData.find(e => e._id === id);
@@ -78,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Swal.fire({
       title: "Editar egresado",
-      // CAMBIO: Se adaptaron los inputs a lo que permite el modelo
+      //inputs del backend
       html: `
         <input id="edit-nombre" class="swal2-input" placeholder="Nombre" value="${egresado.nombreCompleto}">
         <input id="edit-correo" class="swal2-input" placeholder="Correo" value="${egresado.correoElectronico}">
@@ -90,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
       confirmButtonText: "Guardar cambios",
       cancelButtonText: "Cancelar",
       preConfirm: () => {
-        // CAMBIO: Se devuelven las llaves exactas del modelo
+        // llaves exactas del modelo
         return {
           nombreCompleto: document.getElementById("edit-nombre").value,
           correoElectronico: document.getElementById("edit-correo").value,
@@ -122,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // DELEGAR EDITAR Y ELIMINAR
+  // edit y eliminar
   tablaBody.addEventListener("click", (event) => {
     if (event.target.classList.contains("btn-eliminar")) {
       const id = event.target.getAttribute("data-id"); // sacar el data-id

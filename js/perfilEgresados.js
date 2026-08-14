@@ -1,7 +1,7 @@
 //script muestra los perfiles de egresados desde MongoDB, permite editar y eliminar
 document.addEventListener("DOMContentLoaded", () => {
   const contenedor = document.querySelector(".perfil-listado");
-  const API_URL = "http://localhost:3000/egresados"; // CAMBIO: Usamos la API del backend
+  const API_URL = "http://localhost:3000/egresados"; //API del backend
   
   let perfilesData = []; // Para guardar datos localmente y facilitar la edición
 
@@ -41,6 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
       contenedor.innerHTML += "<p>Error al cargar los perfiles.</p>";
     }
   }
+
+  //Hacer la función global para que registro.js pueda llamarla si están en la misma vista
+  window.mostrarPerfiles = mostrarPerfiles;
 
   // eliminar perfil (DELETE)
   function eliminarPerfil(id) {
