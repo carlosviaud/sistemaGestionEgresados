@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const API_URL = "http://localhost:3000/egresado"; // La ruta POST del backend
 
   // Selección de todos los campos obligatorios (atributo required)
-  const campos = form.querySelectorAll("input[required]");
+  const campos = form.querySelectorAll("[required]"); // nuevocambio: no mas "input" para incluir <select> o <textarea>
 
   //funciones de validación para cada campo específico 
   // funciones devuelven true si el valor es válido, false si no lo es.
@@ -103,8 +103,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       console.error("Error al guardar:", error);
       Swal.fire({
-        title: "Error de conexión",
-        text: "Hubo un problema al intentar guardar el registro. Revisa tu conexión al servidor.",
+        title: "Error al procesar", // nuevocambio: Mensaje ajustado
+        text: "Hubo un problema al intentar guardar el registro. Revisa tu conexión o los datos enviados.",
         icon: "error",
         confirmButtonText: "Entendido"
       });
