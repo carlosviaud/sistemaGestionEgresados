@@ -1,4 +1,4 @@
-//en desarrollo pero script debe validar, crear, muestrar, editar y elimina carreras
+//validar, crear, muestrar, editar y elimina carreras
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("form-carrera");
   const tablaBody = document.getElementById("tabla-carreras-body");
